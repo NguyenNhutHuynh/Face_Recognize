@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <title>Hệ thống thư viện</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="start-box">
+    <h1><i class="fas fa-door-open"></i> Hệ thống nhận diện thư viện</h1>
+    <div>
+        <button onclick='location.href="{{ url_for("attendance") }}"' class="btn btn-primary btn-lg mt-3">
+            <i class="fas fa-play"></i> Bắt đầu
+        </button>
+    </div>
+</div>
+
+<div class="top-right-buttons">
+    <!-- <a href="{{ url_for('register') }}" class="btn-register" title="Đăng ký độc giả">
+        <i class="fas fa-user-plus"></i>
+    </a> -->
+    <a href="{{ url_for('admin_login') }}" class="btn-login" title="Đăng nhập nhân viên">
+        <i class="fas fa-user-lock"></i>
+    </a>
+</div>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

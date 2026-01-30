@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <title>Quản lý mượn trả - Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+      body, html {
+        margin: 0; padding: 0; height: 100vh; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f5f7fa;
+        color: #1a1a1a;
+      }
+      .admin-container {
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+      }
+      .sidebar {
+        width: 30%;
+        max-width: 320px;
+        background: #2f5d12;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 20px 25px;
+        box-shadow: 3px 0 10px rgba(0,0,0,0.1);
+      }
+      .sidebar-header {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .sidebar-header i {
+        font-size: 2rem;
+        color: #a7d129;
+      }
+      .sidebar-nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        flex-grow: 1;
+      }
+      .sidebar-nav ul li {
+        margin-bottom: 18px;
+      }
+      .sidebar-nav ul li a {
+        color: #d6e6a8;
+        font-weight: 600;
+        font-size: 1.1rem;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 8px;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      .sidebar-nav ul li a i {
+        font-size: 1.4rem;
+      }
+      .sidebar-nav ul li.active a,
+      .sidebar-nav ul li a:hover {
+        background-color: #a7d129;
+        color: #1a1a1a;
+        font-weight: 700;
+      }
+      .btn-logout {
+        background: #d12f2f;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 20px;
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        justify-content: center;
+        transition: background-color 0.3s ease;
+        width: 100%;
+        margin-top: 20px;
+      }
+      .btn-logout:hover {
+        background-color: #a72727;
+      }
+      .content {
+        width: 70%;
+        padding: 35px 40px;
+        overflow-y: auto;
+        background: white;
+        box-shadow: -3px 0 10px rgba(0,0,0,0.05);
+      }
+      .content h1 {
+        font-size: 2.3rem;
+        color: #2f5d12;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .content h1 i {
+        font-size: 2.5rem;
+        color: #a7d129;
+      }
+      form.add-book-form {
+        margin-bottom: 25px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      form.add-book-form input[type="text"],
+      form.add-book-form input[type="date"] {
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        flex-grow: 1;
+        min-width: 150px;
+      }
+      form.add-book-form button {
+        background-color: #0055cc;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+      form.add-book-form button:hover {
+        background-color: #003d99;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 1rem;
+      }
+      th, td {
+        border: 1px solid #ccc;
+        padding: 10px 12px;
+        text-align: left;
+      }
+      th {
+        background: #e6f0d4;
+      }
+      tbody tr:hover {
+        background-color: #f0f8e8;
+      }
+      .borrow-form {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: nowrap;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+      .borrow-form label {
+        font-weight: 600;
+        white-space: nowrap;
+        margin: 0 4px 0 0;
+        min-width: max-content;
+      }
+      .borrow-form select,
+      .borrow-form input[type="date"] {
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        min-width: 160px;
+        max-width: 220px;
+      }
+      .borrow-form button.btn-add {
+        background-color: #4a7c1e;
+        border: none;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: background-color 0.3s ease;
+        white-space: nowrap;
+      }
+      .borrow-form button.btn-add:hover {
+        background-color: #3b6217;
+      }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" style="width: 30%; background-color: #004080; color: white; display: flex; flex-direction: column; justify-content: space-between; padding: 20px;">
+            <div>
+                <div class="sidebar-header" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 20px;">
+                    <i class=""></i> <span id="greeting">Quản lý hệ thống</span>
+                </div>
+                <ul class="sidebar-nav" style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 15px;">
+                        <a href="{{ url_for('admin_dashboard') }}" style="color: #a9d18e; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-users"></i> Quản lý độc giả
+                        </a>
+                    </li>
+                    <li style="margin-bottom: 15px;">
+                        <a href="{{ url_for('admin_books') }}" style="color: white; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-book"></i> Quản lý sách
+                        </a>
+                    </li>
+                    <li class="active" style="margin-bottom: 15px;">
+                        <a href="{{ url_for('admin_borrow_return') }}" style="color: white; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-clipboard-list"></i> Quản lý mượn trả
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('admin_report') }}" style="color: white; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-chart-bar"></i> Báo cáo thống kê
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <form method="POST" action="{{ url_for('admin_logout') }}">
+                <button type="submit" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                </button>
+            </form>
+        </nav>
+
+        <div class="content">
+            <h1><i class="fas fa-clipboard-list"></i> Quản lý mượn trả</h1>
+
+            <form id="borrowForm" action="{{ url_for('admin_add_borrow_return') }}" method="POST" class="borrow-form">
+                <label for="readerSelect">Chọn độc giả:</label>
+                <select id="readerSelect" name="reader_id" required>
+                    <option value="">-- Chọn độc giả --</option>
+                    {% for reader in readers %}
+                    <option value="{{ reader.id }}">{{ reader.name }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="bookSelect">Chọn sách:</label>
+                <select id="bookSelect" name="book_id" required>
+                    <option value="">-- Chọn sách --</option>
+                    {% for book in books %}
+                    <option value="{{ book.id }}">{{ book.title }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="borrowDate">Ngày mượn:</label>
+                <input type="date" id="borrowDate" name="borrow_date" required />
+
+                <button type="submit" class="btn-add"><i class="fas fa-plus"></i> Gán sách mượn</button>
+            </form>
+
+            <script>
+            document.getElementById('borrowForm').addEventListener('submit', function(e) {
+                e.preventDefault();  // Ngăn submit mặc định (reload)
+
+                const borrowDateInput = document.getElementById('borrowDate');
+                const borrowDateValue = borrowDateInput.value;
+                const today = new Date().toISOString().split('T')[0]; // lấy ngày hôm nay dạng yyyy-mm-dd
+
+                if (borrowDateValue > today) {
+                    alert('Ngày mượn không được lớn hơn ngày hiện tại!');
+                    return; // dừng submit
+                }
+
+                const form = e.target;
+                const formData = new FormData(form);
+
+                fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        alert(data.message);
+                        form.reset();
+                        window.location.reload(); // Tải lại trang để bảng dữ liệu mới được cập nhật
+                      } else {
+                        alert(data.message || 'Lỗi khi gán sách mượn');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Lỗi khi gửi yêu cầu');
+                });
+            });
+            </script>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tên độc giả</th>
+                        <th>Tên sách</th>
+                        <th>Ngày mượn</th>
+                        <th>Ngày trả</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for br in borrowings %}
+                    <tr data-id="{{ br.id }}">
+                        <td>{{ br.reader_name }}</td>
+                        <td>{{ br.book_title }}</td>
+                        <td>{{ br.borrow_date }}</td>
+                        <td>{{ br.return_date }}</td>
+                        <td>
+                          {% if br.returned == 0 %}
+                            <button class="btn-action btn-delete" onclick="returnBook(this)">
+                                <i class="fas fa-undo-alt"></i> Trả sách
+                            </button>
+                          {% else %}
+                            <span style="color: green; font-weight: 600;">Đã trả</span>
+                          {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5" style="text-align:center; padding:20px;">Chưa có sách nào được mượn.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+      // Chào hỏi admin theo giờ
+      function getGreeting() {
+        const now = new Date();
+        const hour = now.getHours();
+        if (hour >= 5 && hour < 12) return "Chào buổi sáng, Admin";
+        else if (hour >= 12 && hour < 18) return "Chào buổi trưa, Admin";
+        else return "Chào buổi tối, Admin";
+      }
+      document.getElementById("greeting").textContent = getGreeting();
+    </script>
+    <script>
+  function returnBook(button) {
+    if (!confirm('Độc giả muốn trả sách này?')) return;
+
+    const row = button.closest('tr');
+    const borrowId = row.getAttribute('data-id');
+
+    const formData = new FormData();
+    formData.append('borrow_id', borrowId);
+
+    fetch('/admin/borrow_return/return', {
+      method: 'POST',
+      body: formData,
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === 'success') {
+        alert(data.message || 'Trả sách thành công!');
+        // Thay nút bằng chữ "Đã trả"
+        button.outerHTML = '<span style="color: green; font-weight: 600;">Đã trả</span>';
+      } else {
+        alert(data.message || 'Lỗi khi trả sách');
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      alert('Lỗi kết nối server');
+    });
+  }
+</script>
+</body>
+</html>

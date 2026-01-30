@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <title>Đăng ký độc giả mới</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        body {
+            background: #f5f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+        .register-container {
+            max-width: 480px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 85, 204, 0.15);
+            text-align: center;
+        }
+        .register-container h2 {
+            color: #0055cc;
+            margin-bottom: 25px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 1.8rem;
+        }
+        label {
+            font-weight: 600;
+            color: #004080;
+            text-align: left;
+            display: block;
+            margin-bottom: 6px;
+        }
+        input[type="text"], input[type="email"], input[type="tel"] {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            border: 2px solid #cbd5e1;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus {
+            border-color: #0055cc;
+            outline: none;
+            box-shadow: 0 0 8px rgba(0,85,204,0.4);
+        }
+        video {
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 5px 15px rgba(0,85,204,0.2);
+        }
+        .btn-capture {
+            background-color: #0055cc;
+            color: white;
+            font-weight: 600;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,85,204,0.4);
+            transition: background-color 0.3s ease;
+        }
+        .btn-capture:hover {
+            background-color: #003d99;
+        }
+        .btn-primary {
+            background-color: #0055cc;
+            font-weight: 700;
+            padding: 14px 0;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,85,204,0.5);
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #003d99;
+        }
+        .btn-back {
+            margin-top: 15px;
+            color: #0055cc;
+            font-weight: 600;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 12px 0;
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .btn-back:hover {
+            background-color: #0055cc;
+            color: white;
+            border-color: #0055cc;
+        }
+        #result {
+            margin-top: 12px;
+            font-weight: 600;
+            color: #cc3333;
+        }
+    </style>
+</head>
+<body>
+<div class="register-container">
+    <h2><i class="fas fa-user-plus"></i> Đăng ký độc giả mới</h2>
+    <form id="register-form" enctype="multipart/form-data">
+        <label for="name">Tên độc giả</label>
+        <input type="text" id="name" name="name" required placeholder="Nhập họ tên độc giả" />
+
+        <label for="phone">Số điện thoại</label>
+        <input type="tel" id="phone" name="phone" placeholder="Nhập số điện thoại" />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Nhập email" />
+
+        <label for="address">Địa chỉ</label>
+        <input type="text" id="address" name="address" placeholder="Nhập địa chỉ" />
+
+        <div class="text-center mb-3">
+            <video id="video" autoplay playsinline muted width="320" height="240" class="rounded"></video>
+            <canvas id="canvas" width="320" height="240" style="display:none;"></canvas>
+        </div>
+
+        <div class="text-center mb-3">
+            <button type="button" class="btn-capture" onclick="capturePhoto()">
+                <i class="fas fa-camera"></i> Chụp ảnh
+            </button>
+        </div>
+
+        <!-- Hidden input chứa ảnh -->
+        <input type="file" id="face_image" name="face_image" accept="image/*" style="display:none;" required />
+        <div id="result"></div>
+
+        <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-primary btn-lg fw-semibold">
+                <i class="fas fa-check-circle"></i> Đăng ký
+            </button>
+        </div>
+
+        <a href="{{ url_for('index') }}" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/capture.js') }}"></script>
+</body>
+</html>
